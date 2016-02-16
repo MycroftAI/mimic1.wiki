@@ -4,7 +4,11 @@ Obtain copy of the git repo:
   `git clone https://github.com/MycroftAI/mimic.git`
 
 ## Linux 
-  
+
+### Build Dependencies
+  todo: add list of needed dependencies
+
+### Compilation Instructions
   Navigate to the mimic directory:
 
   `cd mimic`
