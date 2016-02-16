@@ -5,7 +5,7 @@ Obtain copy of the git repo:
 ## Linux 
 
 ### Build Dependencies
-  todo: add list of needed dependencies
+      todo: add list of needed dependencies
 
 ### Compilation Instructions
   Navigate to the mimic directory:
