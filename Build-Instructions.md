@@ -1,4 +1,3 @@
-# Build Instructions 
 Obtain copy of the git repo:
 
   `git clone https://github.com/MycroftAI/mimic.git`
