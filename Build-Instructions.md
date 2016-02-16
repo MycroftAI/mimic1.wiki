@@ -7,7 +7,8 @@ Obtain copy of the git repo:
 ### Build Dependencies
       todo: complete list of needed dependencies
 
-GNU Make
+make
+gcc
 
 ### Compilation Instructions
   Navigate to the mimic directory:
