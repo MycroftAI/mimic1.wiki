@@ -8,6 +8,7 @@ Obtain copy of the git repo:
       todo: complete list of needed dependencies
 
 make
+
 gcc
 
 ### Compilation Instructions
