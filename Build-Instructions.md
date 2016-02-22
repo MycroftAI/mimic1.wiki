@@ -5,11 +5,12 @@ Obtain copy of the git repo:
 ## Linux 
 
 ### Build Dependencies
-      todo: complete list of needed dependencies
 
-make
+`make`
 
-gcc
+`gcc`
+
+`libsound2-dev` (ubuntu)
 
 ### Compilation Instructions
   Navigate to the mimic directory:
