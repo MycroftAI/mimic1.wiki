@@ -10,7 +10,7 @@ Obtain copy of the git repo:
 
 `gcc`
 
-`libsound2-dev` (ubuntu)
+`libasound2-dev` (ubuntu)
 
 ### Compilation Instructions
   Navigate to the mimic directory:
