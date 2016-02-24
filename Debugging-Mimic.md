@@ -23,6 +23,6 @@
 
 Search for text inside of files in directory (recursively): `grep -H -r "text" *`
 
-Generate ctags: `./mimic/gen_ctags.sh`
+Generate ctags (in mimic dir): `./gen_ctags.sh`
 
 Convert all files in directory to use unix encoding instead of dos (recursively): `find ./ -type f -exec dos2unix {} \;`
