@@ -21,4 +21,6 @@
 
 ###Miscellaneous Useful Commands:
 
-Convert all files in directory to use unix encoding instead of dos: `find ./ -type f -exec dos2unix {} \;`
+Search for text inside of files in directory (recursively): `grep -H -r "text" *`
+
+Convert all files in directory to use unix encoding instead of dos (recursively): `find ./ -type f -exec dos2unix {} \;`
