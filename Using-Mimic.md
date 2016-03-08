@@ -6,7 +6,7 @@ Set voice(internal): `./bin/mimic -t "Hello" -voice slt`
 
 Set voice(file): `./bin/mimic -t "Hello" -voice voices/cmu_us_slt.flitevox`
 
-Set voice(url): `./bin/mimic -t "Hello" -voice voices/http://www.festvox.org/flite/packed/flite-2.0/voices/cmu_us_ksp.flitevox`
+Set voice(url): `./bin/mimic -t "Hello" -voice http://www.festvox.org/flite/packed/flite-2.0/voices/cmu_us_ksp.flitevox`
 
 Print mimic help info: `./bin/mimic -h`
 
