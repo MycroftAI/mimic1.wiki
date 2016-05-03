@@ -10,6 +10,8 @@ Obtain copy of the git repo:
 
 `gcc`
 
+`pkg-config`
+
 `libasound2-dev` (ubuntu)
 
 ### Compilation Instructions
