@@ -101,7 +101,7 @@ void es_init(cst_voice *v)
 ## Step 1. Tokenizer
 
 The tokenizer splits the raw text into *tokens*. Raw text is expected in a specific encoding
-for your language *(ideally we would support UTF-8, but for now we don't)*.
+for your language *(ideally we would support UTF-8, but for now we don't, see pull request #43)*.
 
 A *token* is conceptually close to a *word*. For instance, for the English tokenizer, the sentence
 `"Section I. Richard III was born in 1483"` would become the list of tokens
