@@ -100,8 +100,7 @@ void es_init(cst_voice *v)
 
 ## Step 1. Tokenizer
 
-The tokenizer splits the raw text into *tokens*. Raw text is expected in a specific encoding
-for your language *(ideally we would support UTF-8, but for now we don't, see pull request #43)*.
+The tokenizer splits the raw text into *tokens*. Text is expected to be encoded in UTF-8.
 
 A *token* is conceptually close to a *word*. For instance, for the English tokenizer, the sentence
 `"Section I. Richard III was born in 1483"` would become the list of tokens
@@ -115,9 +114,7 @@ tokens should have attached additional information:
 
 ### Mimic tokenizer
 
-The tokenizer in mimic is implemented in `src/utils/cst_tokenstream.c`. Its main limitation
-right now is that it assumes that `1 character==1 byte`, so no UTF-8 support or Unicode support is possible).
-
+The tokenizer in mimic is implemented in `src/utils/cst_tokenstream.c`.
 It allows to define these four strings (with default values):
 
   * whitespace information: `" \t\n\r"`
@@ -127,27 +124,16 @@ It allows to define these four strings (with default values):
 
 ### Language customization
 
-Choose a suitable text encoding (that assumes `1 character == 1 byte`).
 Then customize the four strings to fit your language:
 
 For instance for Catalan or Spanish:
 
- - Chosen encoding: `ISO-8859-15`
  - Parameters:
 
   * whitespace information: `" \t\n\r"`
-  * single character symbols: `""`
-  * prepunctuation: `"\xBF\xA1\"'``({[" /* '\xBF' == '¿', '\xA1' == '¡' */`
-  * postpunctuation: `"\"'``.,:;!?(){}[]"`
-
-Note that we have used in the prepunctuation two characters "¿" and "¡".
-These characters represent in Spanish the beginning of a question and the beginning
-of an exclamation sentence respectively and they do not belong to the ASCII subset.
-
-As we want the source code to be as portable as possible, non ASCII characters in
-code strings should be represented with `\x`-escaped codes. For instance, the
-character "¿" in the ISO-8859-15 charset is represented with the byte `0xBF`, 
-so we use `\xBF` in the code.
+  * single character symbols: `"€😃"`
+  * prepunctuation: `"¿¡«\"'``({["
+  * postpunctuation: `"»\"'``.,:;!?(){}[]"`
 
 ### Implementation
 
@@ -155,13 +141,12 @@ In `lang/es/es_tokenizer.c`:
 
 ```c
 static const cst_string es_whitespace = " \t\n\r";
-static const cst_string es_singlecharsymbols = "";
-static const cst_string es_prepunctuation = "\xBF\xA1\"'`({["; /* '\xBF' == '¿', '\xA1' == '¡' */
-static const cst_string es_punctuation = "\"'`.,:;!?(){}[]";
+static const cst_string es_singlecharsymbols = "€😃";
+static const cst_string es_prepunctuation = "¿¡«\"'``({[";
+static const cst_string es_punctuation = "»\"'``.,:;!?(){}[]";
 
 void es_init_tokenizer(cst_voice *v)
 {
-    feat_set_string(v->features, "text_encoding", "ISO-8859-15");
     feat_set_string(v->features, "text_whitespace", es_whitespace);
     feat_set_string(v->features, "text_postpunctuation", es_punctuation);
     feat_set_string(v->features, "text_prepunctuation", es_prepunctuation);
