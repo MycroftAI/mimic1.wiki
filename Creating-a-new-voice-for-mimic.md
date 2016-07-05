@@ -200,12 +200,23 @@ void es_init(cst_voice *v)
 
 # **Work In progress**
 
-In order to convert text to speech we need:
+The text analysis step deals with converting our list of tokens to a list of
+words. This means converting numbers, dates, acronyms, abbreviations... to
+fully readable words, taking care of handling ambiguities.
 
-- *Text normalization*: Deal with numbers, dates, acronyms, abbreviations...
-  Implementations: `lang/usenglish/us_text.c`
-  "Section I. Richard III was born in 1483"
-  "Section one. Richard the third was born in fourteen eighty-three".
+Example:
+ - Tokens: ["Section", "I.", "Richard", "III", "was", "born", "in", "1483"]
+ - Words: ["Section", "one.", "Richard", "the", "third", "was", "born", "in", "fourteen", "eighty-three"]
+
+The `default_textanalysis` function defined in `src/synth/cst_synth.c` creates
+the `cst_relation` that will contain the list of words. The `default_textanalysis`
+iterates through the Tokens and retrieves a list of words for each token. We can traverse the
+list of tokens and the list of words linearly. Additionally we can see the list of words that
+has a token as a parent. In the previous example, the token "1483" has two words ["fourteen", "eighty-three"].
+
+We can find an implementation for US English in `lang/usenglish/us_text.c`
+
+(Work in progress)
 
 
 ```c
