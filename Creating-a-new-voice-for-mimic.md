@@ -37,15 +37,15 @@ is simply a hook, don't worry about it.
 
 ## Step 0. Creating a directory for your language code
 
-First start by creating a directory in `lang/**/`, where `**` is the
+First start by creating a directory in `lang/**_lang/`, where `**` is the
 [ISO 639-1](https://en.wikipedia.org/wiki/ISO_639-1) code for your language.
 In case your language is not on the ISO 639-1, use the ISO 639-2 or the full
 language name.
 
 Examples:
 
- - Spanish: `lang/es/`
- - Asturian: `lang/ast/`
+ - Spanish: `lang/es_lang/`
+ - Asturian: `lang/ast_lang/`
 
 As you write the language modules, feel free to create files for them to write
 your code. For instance:
