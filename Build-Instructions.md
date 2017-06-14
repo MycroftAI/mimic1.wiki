@@ -36,4 +36,13 @@ Obtain copy of the git repo:
 
 ## Windows
     todo: add windows specific build instructions
+
+# Common Issues
+
+- Out of memory while compiling `vid_gb_ap`:
+
+    Make sure to build with a single core
+    `make -j1`
+
+    Change CONF_SWAPSIZE=1024 by changing /etc/dphys-swapfile
  
